@@ -19,8 +19,11 @@
                         <?php echo $tarefa['status'];?>
                     </span>
                     <?php if ($tarefa['status'] === 'pendente'): ?>
-                        <a href="index.php?action=concluir&id=<?php echo $posicao; ?>"> [Concluir✅]</a>
+                        <a style="text-decoration: none" href="index.php?action=concluir&id=<?php echo $posicao; ?>"> ✅</a>
                     <?php endif; ?>
+
+                    <a style="text-decoration: none;" href="index.php?action=remover&id=<?php echo $posicao; ?>"> ❌</a>
+                    
                 </li>
         <?php endforeach;?>        
     </ul>

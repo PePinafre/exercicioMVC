@@ -19,6 +19,12 @@ class tarefaController {
         Tarefa::marcarComoConcluida($id);
         header('Location: index.php');
     }
+
+    public function remover() {
+        $id = $_GET['id'];
+        Tarefa::remover($id);
+        header('Location: index.php');
+    }
 }
 
 ?>

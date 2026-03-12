@@ -20,5 +20,14 @@ class Tarefa {
             $_SESSION['tarefas'][$id]['status'] = 'concluido';
         }
     }
+
+    public static function remover($id) {
+        if (session_status() !== PHP_SESSION_ACTIVE) session_start();    
+        if (isset($_SESSION['tarefas'][$id])) {
+           unset($_SESSION['tarefas'][$id]);
+        
+           $_SESSION['tarefas'] = array_values($_SESSION['tarefas']);
+        }
+    }
 }
 ?>
